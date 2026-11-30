@@ -93,6 +93,42 @@ function loadYouTubeApi() {
   }
   return youtubeApiPromise;
 }
+
+// Use the same muted player API for inline and enlarged presentations.
+// It starts playback explicitly without giving the embedded page input focus.
+const youtubePreviewPlayers = [];
+function connectYouTubePreviews() {
+  loadYouTubeApi().then(api => {
+    document.querySelectorAll('.ra-video-row iframe').forEach(frame => {
+      const start = Number(new URL(frame.src).searchParams.get('start')) || 0;
+      youtubePreviewPlayers.push(new api.Player(frame, {
+        events: {
+          onReady(event) {
+            event.target.mute();
+            event.target.playVideo();
+          },
+          onStateChange(event) {
+            if (event.data === api.PlayerState.ENDED) {
+              event.target.seekTo(start, true);
+              event.target.playVideo();
+            }
+          }
+        }
+      }));
+    });
+  }).catch(() => {});
+}
+const youtubeGallery = document.querySelector('.ra-video-gallery');
+if ('IntersectionObserver' in window) {
+  const youtubeObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    youtubeObserver.disconnect();
+    connectYouTubePreviews();
+  }, { rootMargin: '150px' });
+  youtubeObserver.observe(youtubeGallery);
+} else {
+  connectYouTubePreviews();
+}
 document.querySelectorAll('[data-full-video]').forEach(button => {
   button.addEventListener('click', () => {
     videoTrigger = button;
