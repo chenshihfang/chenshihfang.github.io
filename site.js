@@ -56,11 +56,14 @@ refreshPreviewSources();
 // Native dialog contains focus and supports Escape to close.
 const lightbox = document.querySelector('#video-lightbox');
 const enlargedVideo = document.querySelector('#lightbox-video');
+const enlargedYouTube = document.querySelector('#lightbox-youtube');
 const videoStatus = document.querySelector('#lightbox-status');
 let videoTrigger = null;
 document.querySelectorAll('[data-full-video]').forEach(button => {
   button.addEventListener('click', () => {
     videoTrigger = button;
+    enlargedVideo.hidden = false;
+    enlargedYouTube.hidden = true;
     const preview = button.dataset.previewSelector ? document.querySelector(button.dataset.previewSelector) : button.querySelector('video');
     document.querySelector('#lightbox-title').textContent = button.dataset.videoTitle;
     enlargedVideo.setAttribute('aria-label', button.dataset.videoTitle + ' video');
@@ -73,6 +76,23 @@ document.querySelectorAll('[data-full-video]').forEach(button => {
     enlargedVideo.play().catch(() => {
       if (lightbox.open && !enlargedVideo.error) videoStatus.textContent = 'Press play to watch the video.';
     });
+  });
+});
+document.querySelectorAll('[data-youtube-video]').forEach(button => {
+  button.addEventListener('click', () => {
+    videoTrigger = button;
+    const preview = button.closest('.ra-video-card').querySelector('iframe');
+    const source = new URL(preview.src);
+    // Keep the preview uncluttered; offer playback and audio controls when enlarged.
+    source.searchParams.set('controls', '1');
+    document.querySelector('#lightbox-title').textContent = button.dataset.videoTitle;
+    enlargedVideo.hidden = true;
+    enlargedYouTube.hidden = false;
+    enlargedYouTube.title = button.dataset.videoTitle;
+    enlargedYouTube.src = source.href;
+    videoStatus.textContent = '';
+    lightbox.showModal();
+    document.body.classList.add('lightbox-open');
   });
 });
 enlargedVideo.addEventListener('playing', () => {
@@ -90,6 +110,8 @@ lightbox.addEventListener('close', () => {
   enlargedVideo.pause();
   enlargedVideo.removeAttribute('src');
   enlargedVideo.load();
+  enlargedYouTube.removeAttribute('src');
+  enlargedYouTube.hidden = true;
   videoStatus.textContent = '';
   document.body.classList.remove('lightbox-open');
   videoTrigger?.focus({ preventScroll: true });

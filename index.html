@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=ra-videos-1">
-  <script src="site.js?v=video-updates-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=ra-videos-2">
+  <script src="site.js?v=ra-videos-2" defer></script>
   <!-- BEGIN SEARCH METADATA -->
   <title>Shih-Fang Chen | Computer Vision &amp; Machine Learning Researcher</title>
   <meta name="description" content="Shih-Fang Chen, Ph.D. Computer vision and machine learning research in multimodal learning, spatial intelligence, object tracking, visual perception and test-time adaptation. GOT-Edit, GOT-JEPA, and PiVOT. ICLR.">
@@ -324,9 +324,18 @@
           </ul>
           <div class="ra-video-gallery" role="region" aria-label="Full-time research assistant video demonstrations" tabindex="0">
             <div class="ra-video-row">
-              <iframe src="https://www.youtube.com/embed/kdRU8egUox8?start=2&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Full-time RA research demonstration 1" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-              <iframe src="https://www.youtube.com/embed/1uSJjntqjGU?start=19&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Full-time RA research demonstration 2" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-              <iframe src="https://www.youtube.com/embed/kojM4Ia8sjE?start=2&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Full-time RA research demonstration 3" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+              <div class="ra-video-card">
+                <iframe src="https://www.youtube.com/embed/kdRU8egUox8?start=2&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=kdRU8egUox8&amp;controls=0&amp;iv_load_policy=3&amp;rel=0" title="Three-dimensional pointing control and interaction system" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                <button class="ra-video-enlarge" type="button" data-youtube-video data-video-title="Three-dimensional pointing control and interaction system" aria-label="Enlarge 3D pointing and interaction video" aria-haspopup="dialog" aria-controls="video-lightbox">Enlarge ↗</button>
+              </div>
+              <div class="ra-video-card">
+                <iframe src="https://www.youtube.com/embed/1uSJjntqjGU?start=19&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=1uSJjntqjGU&amp;controls=0&amp;iv_load_policy=3&amp;rel=0" title="Drumming pose warning mechanism" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                <button class="ra-video-enlarge" type="button" data-youtube-video data-video-title="Drumming pose warning mechanism" aria-label="Enlarge drumming pose video" aria-haspopup="dialog" aria-controls="video-lightbox">Enlarge ↗</button>
+              </div>
+              <div class="ra-video-card">
+                <iframe src="https://www.youtube.com/embed/kojM4Ia8sjE?start=2&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=kojM4Ia8sjE&amp;controls=0&amp;iv_load_policy=3&amp;rel=0" title="Analysis of baseball motion, speed, and ball-finger segmentation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                <button class="ra-video-enlarge" type="button" data-youtube-video data-video-title="Analysis of baseball motion, speed, and ball-finger segmentation" aria-label="Enlarge baseball motion video" aria-haspopup="dialog" aria-controls="video-lightbox">Enlarge ↗</button>
+              </div>
             </div>
           </div>
         </div>
@@ -364,6 +373,7 @@
     </div>
     <div class="lightbox-viewport">
       <video id="lightbox-video" autoplay muted loop playsinline controls preload="metadata" aria-label="Enlarged research video"></video>
+      <iframe id="lightbox-youtube" title="Enlarged research demonstration" hidden referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       <p id="lightbox-status" role="status"></p>
     </div>
   </dialog>
