@@ -59,7 +59,6 @@ const enlargedVideo = document.querySelector('#lightbox-video');
 const enlargedYouTube = document.querySelector('#lightbox-youtube');
 const youtubeControls = document.querySelector('#youtube-controls');
 const youtubePlay = document.querySelector('#youtube-play');
-const youtubeMute = document.querySelector('#youtube-mute');
 const videoStatus = document.querySelector('#lightbox-status');
 let videoTrigger = null;
 let youtubePlayer = null;
@@ -160,9 +159,8 @@ document.querySelectorAll('[data-youtube-video]').forEach(button => {
     enlargedVideo.hidden = true;
     enlargedYouTube.hidden = false;
     youtubeControls.hidden = false;
-    youtubePlay.disabled = youtubeMute.disabled = true;
+    youtubePlay.disabled = true;
     youtubePlay.textContent = 'Play';
-    youtubeMute.textContent = 'Unmute';
     videoStatus.textContent = 'Loading video…';
     lightbox.showModal();
     document.body.classList.add('lightbox-open');
@@ -187,7 +185,7 @@ document.querySelectorAll('[data-youtube-video]').forEach(button => {
             frame.setAttribute('aria-hidden', 'true');
             event.target.mute();
             event.target.playVideo();
-            youtubePlay.disabled = youtubeMute.disabled = false;
+            youtubePlay.disabled = false;
             videoStatus.textContent = '';
           },
           onStateChange(event) {
@@ -216,16 +214,6 @@ youtubePlay.addEventListener('click', () => {
   if (!youtubePlayer) return;
   if (youtubePlayer.getPlayerState() === window.YT.PlayerState.PLAYING) youtubePlayer.pauseVideo();
   else youtubePlayer.playVideo();
-});
-youtubeMute.addEventListener('click', () => {
-  if (!youtubePlayer) return;
-  if (youtubePlayer.isMuted()) {
-    youtubePlayer.unMute();
-    youtubeMute.textContent = 'Mute';
-  } else {
-    youtubePlayer.mute();
-    youtubeMute.textContent = 'Unmute';
-  }
 });
 enlargedVideo.addEventListener('playing', () => {
   videoStatus.textContent = '';

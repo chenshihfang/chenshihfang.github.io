@@ -1,5 +1,8 @@
 'use strict';
 
+const uavInterview = document.querySelector('.cv-project-video');
+if (uavInterview) uavInterview.volume = 0.5;
+
 // Only explicit video-demo links receive previews. Other links stay ordinary links.
 const preview = document.querySelector('#video-preview');
 const media = document.querySelector('#preview-media');
