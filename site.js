@@ -68,6 +68,7 @@ let youtubeRequest = 0;
 
 // Keep pointer and keyboard focus outside the three presentation previews.
 document.querySelectorAll('.ra-video-row iframe').forEach(frame => {
+  frame.inert = true;
   frame.tabIndex = -1;
   frame.setAttribute('aria-hidden', 'true');
 });
