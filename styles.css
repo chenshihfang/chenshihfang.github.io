@@ -48,6 +48,8 @@
 .inline-viewer-button:hover{border-color:#aaa}
 .experience-more{display:flex;align-items:center;justify-content:center;width:max-content;min-height:36px;margin:24px 0 0 auto;padding:6px 16px;border:1px solid var(--border);border-radius:4px;background:#fff;color:var(--body);font:400 .8rem/1.4 var(--sans);text-decoration:none}
 .experience-more:hover{border-color:#aaa;color:var(--text)}
+#experience .experience-row{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#experience .experience-row h3{font-family:var(--serif);font-size:1.14rem;font-weight:600;line-height:1.32}
 .ra-video-gallery{width:100%;margin-top:20px;overflow-x:auto;overscroll-behavior-x:contain;border-radius:6px}
 .ra-video-gallery:focus-visible{outline:2px solid #405f80;outline-offset:5px}
 .ra-video-row{display:grid;grid-template-columns:repeat(3,minmax(200px,1fr));gap:12px}
