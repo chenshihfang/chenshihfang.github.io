@@ -57,8 +57,41 @@ refreshPreviewSources();
 const lightbox = document.querySelector('#video-lightbox');
 const enlargedVideo = document.querySelector('#lightbox-video');
 const enlargedYouTube = document.querySelector('#lightbox-youtube');
+const youtubeControls = document.querySelector('#youtube-controls');
+const youtubePlay = document.querySelector('#youtube-play');
+const youtubeMute = document.querySelector('#youtube-mute');
 const videoStatus = document.querySelector('#lightbox-status');
 let videoTrigger = null;
+let youtubePlayer = null;
+let youtubeApiPromise = null;
+let youtubeRequest = 0;
+
+// Keep pointer and keyboard focus outside the three presentation previews.
+document.querySelectorAll('.ra-video-row iframe').forEach(frame => {
+  frame.tabIndex = -1;
+  frame.setAttribute('aria-hidden', 'true');
+});
+
+function loadYouTubeApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!youtubeApiPromise) {
+    youtubeApiPromise = new Promise((resolve, reject) => {
+      const previousReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        previousReady?.();
+        resolve(window.YT);
+      };
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.onerror = () => reject(new Error('YouTube player unavailable'));
+      document.head.append(script);
+    }).catch(error => {
+      youtubeApiPromise = null;
+      throw error;
+    });
+  }
+  return youtubeApiPromise;
+}
 document.querySelectorAll('[data-full-video]').forEach(button => {
   button.addEventListener('click', () => {
     videoTrigger = button;
@@ -79,21 +112,83 @@ document.querySelectorAll('[data-full-video]').forEach(button => {
   });
 });
 document.querySelectorAll('[data-youtube-video]').forEach(button => {
-  button.addEventListener('click', () => {
+  button.addEventListener('click', async () => {
     videoTrigger = button;
+    const request = ++youtubeRequest;
     const preview = button.closest('.ra-video-card').querySelector('iframe');
     const source = new URL(preview.src);
-    // Keep the preview uncluttered; offer playback and audio controls when enlarged.
-    source.searchParams.set('controls', '1');
+    const videoId = source.pathname.split('/').pop();
+    const start = Number(source.searchParams.get('start')) || 0;
     document.querySelector('#lightbox-title').textContent = button.dataset.videoTitle;
     enlargedVideo.hidden = true;
     enlargedYouTube.hidden = false;
-    enlargedYouTube.title = button.dataset.videoTitle;
-    enlargedYouTube.src = source.href;
-    videoStatus.textContent = '';
+    youtubeControls.hidden = false;
+    youtubePlay.disabled = youtubeMute.disabled = true;
+    youtubePlay.textContent = 'Play';
+    youtubeMute.textContent = 'Unmute';
+    videoStatus.textContent = 'Loading video…';
     lightbox.showModal();
     document.body.classList.add('lightbox-open');
+    try {
+      const api = await loadYouTubeApi();
+      if (request !== youtubeRequest || !lightbox.open) return;
+      const mount = document.createElement('div');
+      enlargedYouTube.replaceChildren(mount);
+      youtubePlayer = new api.Player(mount, {
+        width: '100%', height: '100%', videoId,
+        playerVars: {
+          autoplay: 1, mute: 1, playsinline: 1, start,
+          controls: 0, disablekb: 1, loop: 1, playlist: videoId,
+          rel: 0, iv_load_policy: 3, origin: location.origin
+        },
+        events: {
+          onReady(event) {
+            if (request !== youtubeRequest || !lightbox.open) return;
+            const frame = event.target.getIframe();
+            frame.tabIndex = -1;
+            frame.title = button.dataset.videoTitle;
+            frame.setAttribute('aria-hidden', 'true');
+            event.target.mute();
+            event.target.playVideo();
+            youtubePlay.disabled = youtubeMute.disabled = false;
+            videoStatus.textContent = '';
+          },
+          onStateChange(event) {
+            if (request !== youtubeRequest || !lightbox.open) return;
+            youtubePlay.textContent = event.data === api.PlayerState.PLAYING ? 'Pause' : 'Play';
+            if (event.data === api.PlayerState.PLAYING) videoStatus.textContent = '';
+            if (event.data === api.PlayerState.ENDED) {
+              event.target.seekTo(start, true);
+              event.target.playVideo();
+            }
+          },
+          onAutoplayBlocked() {
+            if (request === youtubeRequest) videoStatus.textContent = 'Press Play to watch the video.';
+          },
+          onError() {
+            if (request === youtubeRequest) videoStatus.textContent = 'The video could not load. Close and try again.';
+          }
+        }
+      });
+    } catch {
+      if (request === youtubeRequest) videoStatus.textContent = 'The video could not load. Close and try again.';
+    }
   });
+});
+youtubePlay.addEventListener('click', () => {
+  if (!youtubePlayer) return;
+  if (youtubePlayer.getPlayerState() === window.YT.PlayerState.PLAYING) youtubePlayer.pauseVideo();
+  else youtubePlayer.playVideo();
+});
+youtubeMute.addEventListener('click', () => {
+  if (!youtubePlayer) return;
+  if (youtubePlayer.isMuted()) {
+    youtubePlayer.unMute();
+    youtubeMute.textContent = 'Mute';
+  } else {
+    youtubePlayer.mute();
+    youtubeMute.textContent = 'Unmute';
+  }
 });
 enlargedVideo.addEventListener('playing', () => {
   videoStatus.textContent = '';
@@ -110,8 +205,12 @@ lightbox.addEventListener('close', () => {
   enlargedVideo.pause();
   enlargedVideo.removeAttribute('src');
   enlargedVideo.load();
-  enlargedYouTube.removeAttribute('src');
+  ++youtubeRequest;
+  youtubePlayer?.destroy();
+  youtubePlayer = null;
+  enlargedYouTube.replaceChildren();
   enlargedYouTube.hidden = true;
+  youtubeControls.hidden = true;
   videoStatus.textContent = '';
   document.body.classList.remove('lightbox-open');
   videoTrigger?.focus({ preventScroll: true });
