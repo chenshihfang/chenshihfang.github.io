@@ -241,7 +241,7 @@ lightbox.addEventListener('close', () => {
   videoTrigger?.focus({ preventScroll: true });
 });
 
-// Reveal the local slide previews without opening the original file.
+// Load the same Drive file on demand so content stays synchronized.
 const slideViewer = document.querySelector('#research-slides-viewer');
 const slidePlaceholder = document.querySelector('.slides-placeholder');
 const viewSlidesButton = document.querySelector('#view-slides');
@@ -254,7 +254,8 @@ function fitSlideViewer() {
   slideViewerWidth = width;
   const style = getComputedStyle(slideViewer);
   const borders = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
-  slideViewer.style.height = `${width * 9 / 16 + borders}px`;
+  const pageWidth = Math.min(Math.max(width - 32, 1), 800);
+  slideViewer.style.height = `${pageWidth * 9 / 16 + borders}px`;
 }
 
 function openSlides(focus = false) {
@@ -262,8 +263,10 @@ function openSlides(focus = false) {
   slidePlaceholder.hidden = true;
   slideViewer.hidden = false;
   viewSlidesButton.setAttribute('aria-expanded', 'true');
+  const frame = slideViewer.querySelector('iframe');
+  if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
   fitSlideViewer();
-  if (focus) slideViewer.focus({ preventScroll: true });
+  if (focus) frame.focus({ preventScroll: true });
 }
 
 viewSlidesButton?.addEventListener('click', () => openSlides(true));
