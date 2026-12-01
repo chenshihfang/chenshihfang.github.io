@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=slides-scroll-1">
+  <link rel="stylesheet" href="styles.css?v=slides-single-page-1">
   <link rel="stylesheet" href="assets/video-preview.css?v=1">
-  <script src="site.js?v=research-slides-local-1" defer></script>
+  <script src="site.js?v=research-slides-view-1" defer></script>
   <script src="cv/cv.js?v=uav-volume-1" defer></script>
   <!-- BEGIN SEARCH METADATA -->
   <title>Shih-Fang Chen | Computer Vision &amp; Machine Learning Researcher</title>
@@ -287,7 +287,11 @@
     <section id="research-talk" class="container section" aria-labelledby="talk-title">
       <div class="section-heading"><h2 id="talk-title">Research Slides</h2></div>
       <p class="section-intro">Rethinking Generic Object Tracking Toward Human-Level Perceptual Intelligence</p>
-      <div class="slides-viewer" tabindex="0" role="region" aria-label="Research slides — scroll to browse">
+      <div class="slides-placeholder">
+        <img src="assets/research-slides/slide-001-960.webp" srcset="assets/research-slides/slide-001-960.webp 960w, assets/research-slides/slide-001-1920.webp 1920w" sizes="(max-width: 767px) calc(100vw - 48px), 896px" width="1920" height="1080" alt="Research presentation cover" loading="lazy" decoding="async">
+        <button id="view-slides" class="inline-viewer-button" type="button" aria-controls="research-slides-viewer" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg>View</button>
+      </div>
+      <div id="research-slides-viewer" class="slides-viewer" tabindex="0" role="region" aria-label="Research slides — scroll to browse" hidden>
         <figure class="research-slide">
           <img src="assets/research-slides/slide-001-960.webp" srcset="assets/research-slides/slide-001-960.webp 960w, assets/research-slides/slide-001-1920.webp 1920w" sizes="(max-width: 767px) calc(100vw - 72px), 870px" width="1920" height="1080" loading="lazy" decoding="async" alt="Research slide 1 of 46">
           <figcaption class="sr-only">National Yang Ming Chiao Tung University Institute of Computer Science and Engineering Research Presentation RETHINKING GENERIC OBJECT TRACKING Toward Human - Level Perceptual Intelligence Shih - Fang Chen 2026</figcaption>

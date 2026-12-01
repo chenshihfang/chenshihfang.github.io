@@ -240,3 +240,37 @@ lightbox.addEventListener('close', () => {
   document.body.classList.remove('lightbox-open');
   videoTrigger?.focus({ preventScroll: true });
 });
+
+// Reveal the local slide previews without opening the original file.
+const slideViewer = document.querySelector('#research-slides-viewer');
+const slidePlaceholder = document.querySelector('.slides-placeholder');
+const viewSlidesButton = document.querySelector('#view-slides');
+let slideViewerWidth = 0;
+
+function fitSlideViewer() {
+  if (!slideViewer || slideViewer.hidden) return;
+  const width = slideViewer.clientWidth;
+  if (!width || width === slideViewerWidth) return;
+  slideViewerWidth = width;
+  const style = getComputedStyle(slideViewer);
+  const borders = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+  slideViewer.style.height = `${width * 9 / 16 + borders}px`;
+}
+
+function openSlides(focus = false) {
+  if (!slideViewer || !slidePlaceholder) return;
+  slidePlaceholder.hidden = true;
+  slideViewer.hidden = false;
+  viewSlidesButton.setAttribute('aria-expanded', 'true');
+  fitSlideViewer();
+  if (focus) slideViewer.focus({ preventScroll: true });
+}
+
+viewSlidesButton?.addEventListener('click', () => openSlides(true));
+document.querySelectorAll('a[href="#research-talk"]').forEach(link => {
+  link.addEventListener('click', () => openSlides());
+});
+if (slideViewer && 'ResizeObserver' in window) {
+  new ResizeObserver(fitSlideViewer).observe(slideViewer);
+}
+window.addEventListener('resize', fitSlideViewer);
