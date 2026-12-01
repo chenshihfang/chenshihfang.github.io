@@ -50,6 +50,10 @@
 .experience-more:hover{border-color:#aaa;color:var(--text)}
 #experience .experience-row{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #experience .experience-row h3{font-family:var(--serif);font-size:1.14rem;font-weight:600;line-height:1.32}
+#experience .experience-row ul{margin:12px 0 0;padding-left:22px;line-height:1.55;color:var(--body)}
+#experience .experience-row li+li{margin-top:8px}
+#experience .experience-row ul ul,.cv-document #experience .cv-entry ul ul{margin-top:12px}
+#experience .experience-row ul ul>li+li,.cv-document #experience .cv-entry ul ul>li+li{margin-top:14px}
 .ra-video-gallery{width:100%;margin-top:20px;overflow-x:auto;overscroll-behavior-x:contain;border-radius:6px}
 .ra-video-gallery:focus-visible{outline:2px solid #405f80;outline-offset:5px}
 .ra-video-row{display:grid;grid-template-columns:repeat(3,minmax(200px,1fr));gap:12px}
