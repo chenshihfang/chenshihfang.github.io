@@ -240,18 +240,3 @@ lightbox.addEventListener('close', () => {
   document.body.classList.remove('lightbox-open');
   videoTrigger?.focus({ preventScroll: true });
 });
-
-// Load the third-party viewer after an explicit request. Drive's PDF viewer
-// can focus itself and move the parent page when it loads during first paint.
-const slideViewer = document.querySelector('.slides-viewer iframe');
-const slidePlaceholder = document.querySelector('.slides-placeholder');
-function openSlides() {
-  if (slideViewer.hasAttribute('src')) return;
-  slideViewer.src = slideViewer.dataset.src;
-  slideViewer.hidden = false;
-  slidePlaceholder.hidden = true;
-}
-document.querySelector('#open-slides').addEventListener('click', openSlides);
-document.querySelectorAll('a[href="#research-talk"]').forEach(link => {
-  link.addEventListener('click', openSlides);
-});
