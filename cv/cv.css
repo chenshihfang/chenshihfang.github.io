@@ -11,3 +11,8 @@ body.cv-document a:not(.skip-link):hover{background:transparent;color:#315f86;te
 .review-venues li+li{margin-top:7px}
 @media(max-width:540px){.cv-page .cv-paper h3{font-size:1.12rem}}
 @media print{body.cv-document a:not(.skip-link){background:none;color:inherit;padding:0}.cv-project-video{display:none}}
+
+.cv-section-footer{display:flex;justify-content:flex-end;margin-top:22px}
+body.cv-document a.cv-back-top{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 10px;border:1px solid #d5dfe7;border-radius:4px;font:400 .76rem/1.5 var(--sans);text-decoration:none}
+body.cv-document a.cv-back-top:hover{background:#f5f8fa;border-color:#9bb5ca}
+@media print{.cv-section-footer{display:none}}
