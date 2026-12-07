@@ -1,0 +1,10 @@
+.recognition-list .award-item{margin:16px 0}
+.award-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:baseline}
+.award-year{white-space:nowrap}
+.award-description{display:block;font-size:.92rem;line-height:1.5;margin-top:5px}
+.cv-entry.award-entry{grid-template-columns:minmax(0,1fr) max-content;column-gap:20px}
+.cv-entry.award-entry p.award-description{margin-top:6px;line-height:1.5}
+.cv-page a.award-proof{display:inline-block;margin-left:8px;font:400 .78rem/1.5 var(--sans);white-space:nowrap}
+.cv-entry.cv-talk-entry,.cv-entry.cv-media-entry{grid-template-columns:minmax(0,1fr)}
+.cv-talk-entry{margin-bottom:20px}
+@media(max-width:540px){.cv-entry.award-entry{grid-template-columns:1fr;gap:5px}.award-row{column-gap:12px}.cv-page a.award-proof{margin-left:0;margin-right:8px}.award-description{font-size:.92rem}}
