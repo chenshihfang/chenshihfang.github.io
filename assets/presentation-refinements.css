@@ -1,3 +1,7 @@
 #publications .venue{font-size:calc(.82rem + 3px);line-height:1.5;max-width:100%;white-space:nowrap}
 #publications .venue-text{display:inline-block;white-space:nowrap}
 #lightbox-video{width:min(100%,calc((92dvh - 115px) * 16 / 9));height:auto;aspect-ratio:16/9;background:#fff}
+
+.lightbox-viewport{position:relative}
+.slide-edge-cover{position:absolute;display:block;box-sizing:border-box;border:4px solid #fff;pointer-events:none;z-index:2}
+.research-cover-actions,.publication-image .image-hint{z-index:3}
