@@ -6,6 +6,7 @@
     const text = venue.querySelector('.venue-text');
     if (!text || !venue.clientWidth) return;
     venue.style.fontSize = '';
+    if (window.matchMedia('(max-width: 767.98px)').matches) return;
     const maximum = parseFloat(getComputedStyle(venue).fontSize);
     const available = venue.getBoundingClientRect().width - 1;
     const natural = text.getBoundingClientRect().width;
