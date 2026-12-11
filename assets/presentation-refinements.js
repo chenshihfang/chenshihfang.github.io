@@ -9,9 +9,10 @@
     const maximum = parseFloat(getComputedStyle(venue).fontSize);
     const available = venue.getBoundingClientRect().width - 1;
     const natural = text.getBoundingClientRect().width;
-    if (natural > available) venue.style.fontSize = (maximum * available / natural).toFixed(2) + 'px';
+    const fitting = Math.min(maximum, maximum * available / natural);
+    venue.style.fontSize = Math.max(1, fitting - 1).toFixed(2) + 'px';
   }
-  function maskRightEdge(video) {
+  function maskVideoEdges(video) {
     const box = video.getBoundingClientRect();
     if (!box.width || !box.height) return;
     const style = getComputedStyle(video);
@@ -21,8 +22,12 @@
     const contentHeight = box.height - value('paddingTop') - value('paddingBottom') - value('borderTopWidth') - value('borderBottomWidth');
     const ratio = video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 16 / 9;
     const imageWidth = Math.min(contentWidth, contentHeight * ratio);
-    const inset = right + Math.max(0, (contentWidth - imageWidth) / 2) + 1.5;
-    video.style.clipPath = 'inset(0 ' + inset.toFixed(2) + 'px 0 0)';
+    const imageHeight = Math.min(contentHeight, contentWidth / ratio);
+    const rightInset = right + Math.max(0, (contentWidth - imageWidth) / 2) + 1.5;
+    const bottomInset = value('paddingBottom') + value('borderBottomWidth') + Math.max(0, (contentHeight - imageHeight) / 2) + 1.5;
+    const leftInset = value('paddingLeft') + value('borderLeftWidth') + Math.max(0, (contentWidth - imageWidth) / 2) + 1.5;
+    const topInset = value('paddingTop') + value('borderTopWidth') + Math.max(0, (contentHeight - imageHeight) / 2) + 1.5;
+    video.style.clipPath = 'inset(' + [topInset, rightInset, bottomInset, leftInset].map(value => value.toFixed(2) + 'px').join(' ') + ')';
   }
   let pending = false;
   function refresh() {
@@ -31,7 +36,7 @@
     requestAnimationFrame(() => {
       pending = false;
       venues.forEach(fitVenue);
-      videos.forEach(maskRightEdge);
+      videos.forEach(maskVideoEdges);
     });
   }
   if (typeof ResizeObserver !== 'undefined') {
