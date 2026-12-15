@@ -2,3 +2,8 @@
 .site-header nav a,body.cv-document .site-header nav a{white-space:nowrap;background:transparent;color:var(--muted);text-decoration:none;border-radius:0;padding:0}
 .site-header nav a:hover,body.cv-document .site-header nav a:hover,.site-header nav a[aria-current],body.cv-document .site-header nav a[aria-current]{background:transparent;color:var(--text);text-decoration:none}
 @media(max-width:767px){.site-header nav{column-gap:20px;row-gap:7px}}
+
+.section-footer{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.section-footer a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;margin:0;padding:5px 10px;border:1px solid #d5dfe7;border-radius:4px;background:transparent;color:var(--muted);font:400 .76rem/1.5 var(--sans);text-decoration:none}
+.section-footer a:hover{background:#f5f8fa;color:var(--text);border-color:#9bb5ca}
+@media print{.section-footer{display:none}}
